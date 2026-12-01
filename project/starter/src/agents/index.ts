@@ -1,10 +1,12 @@
-/**
- * Subagent exports
- *
- * TODO: Export all your agent definitions here
- *
- * Example:
- * export { codeQualityAnalyzer } from './code-quality-analyzer';
- * export { testCoverageAnalyzer } from './test-coverage-analyzer';
- * export { refactoringSuggester } from './refactoring-suggester';
- */
+import { codeQualityAnalyzer } from './code-quality-analyzer';
+import { testCoverageAnalyzer } from './test-coverage-analyzer';
+import { refactoringSuggester } from './refactoring-suggester';
+
+export { codeQualityAnalyzer, testCoverageAnalyzer, refactoringSuggester };
+
+/** Subagent map in the shape the SDK's `agents` option expects */
+export const agents = {
+  'code-quality-analyzer': codeQualityAnalyzer,
+  'test-coverage-analyzer': testCoverageAnalyzer,
+  'refactoring-suggester': refactoringSuggester
+};
