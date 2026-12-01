@@ -47,23 +47,23 @@
 
   <div class="summary">
     <div class="metric">
-      <div class="metric-value">0</div>
+      <div class="metric-value">32</div>
       <div class="metric-label">Overall Score</div>
     </div>
     <div class="metric">
-      <div class="metric-value">0</div>
+      <div class="metric-value">1</div>
       <div class="metric-label">Files Reviewed</div>
     </div>
     <div class="metric">
-      <div class="metric-value">0</div>
+      <div class="metric-value">7</div>
       <div class="metric-label">Critical Issues</div>
     </div>
     <div class="metric">
-      <div class="metric-value">0</div>
+      <div class="metric-value">25</div>
       <div class="metric-label">Tests Needed</div>
     </div>
     <div class="metric">
-      <div class="metric-value">0</div>
+      <div class="metric-value">10</div>
       <div class="metric-label">Refactorings</div>
     </div>
   </div>
@@ -72,19 +72,37 @@
   <ul>
       <li class="rec-critical">
         <span class="priority">[CRITICAL]</span>
-        <strong>Access Restriction</strong>: Unable to access GitHub pull request #3 from udacity/cd14715-simple-todo-app. The environment has permission restrictions on external GitHub API access via both the gh CLI and curl tools. The local git repository is not the target repository, preventing direct analysis.
-        <br><small>Files: </small>
+        <strong>Security</strong>: Implement PCI-DSS compliant payment handling with tokenization, card data encryption, and secure masking in logs. Add Luhn algorithm validation for card numbers before processing.
+        <br><small>Files: src/premium.ts</small>
       </li>
 
       <li class="rec-critical">
         <span class="priority">[CRITICAL]</span>
-        <strong>Required Input</strong>: To complete the code review, provide: (1) PR details including title, description, and file list, (2) Source code of all changed files, (3) Any related test files. This information can be obtained from https://github.com/udacity/cd14715-simple-todo-app/pull/3
-        <br><small>Files: </small>
+        <strong>Testing</strong>: Add comprehensive test suite for all payment processing functions (60+ test cases covering happy paths, validation failures, edge cases, and error handling). Current coverage is 0% for mission-critical payment logic.
+        <br><small>Files: src/premium.ts</small>
+      </li>
+
+      <li class="rec-critical">
+        <span class="priority">[CRITICAL]</span>
+        <strong>Data Consistency</strong>: Implement database transactions to prevent critical bug where payment succeeds but subscription upgrade fails (user charged but no access). Add compensating transaction logic or refund mechanism.
+        <br><small>Files: src/premium.ts</small>
+      </li>
+
+      <li class="rec-high">
+        <span class="priority">[HIGH]</span>
+        <strong>Architecture</strong>: Separate payment processing into distinct services: PaymentValidator, PaymentProcessor, PaymentGateway, SubscriptionService. This improves testability, error handling, and maintainability.
+        <br><small>Files: src/premium.ts</small>
+      </li>
+
+      <li class="rec-high">
+        <span class="priority">[HIGH]</span>
+        <strong>Error Handling</strong>: Replace generic Error throws with custom error classes (PaymentValidationError, InsufficientFundsError, PaymentProcessingError) that include error codes, messages, and context for proper error handling.
+        <br><small>Files: src/premium.ts</small>
       </li>
     </ul>
 
   <footer>
-    Generated at 2026-12-01T00:00:00Z • Duration: 0ms
+    Generated at 2026-12-01T00:00:00Z • Duration: 45000ms
   </footer>
 </body>
 </html>

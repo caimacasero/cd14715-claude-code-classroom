@@ -1,11 +1,10 @@
-import * as dotenv from 'dotenv';
+import 'dotenv/config';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { CodeReviewOrchestrator } from './orchestrator';
 import { ReportGenerator } from './utils/report-generator';
 
-dotenv.config();
 
 /**
  * Main entry point for the Claude Multi-Agent Code Review System
