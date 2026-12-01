@@ -6,9 +6,10 @@ export const codeQualityAnalyzer: AgentDefinition = {
     'Analyzes changed code for security, performance, maintainability, bug risks, style, and best-practice issues',
   prompt: CODE_QUALITY_ANALYZER_PROMPT,
   tools: [
-  'mcp__github__get_file_contents',
-  'mcp__github__get_pull_request_files',
-  'mcp__github__search_code'
-],
-  model: 'sonnet'
+    'Skill',
+    'mcp__github__get_file_contents',
+    'mcp__github__get_pull_request_files',
+    'mcp__github__search_code'
+  ],
+  model: 'inherit'
 };

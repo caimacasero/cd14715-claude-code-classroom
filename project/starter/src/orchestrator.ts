@@ -84,8 +84,11 @@ export class CodeReviewOrchestrator {
 
         allowedTools: [
           'Task',
+          'Skill',
           'mcp__github__*'
         ],
+
+        settingSources: ['project'],
 
         agents: this.agents,
         mcpServers: mcpServersConfig,

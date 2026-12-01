@@ -6,9 +6,10 @@ export const refactoringSuggester: AgentDefinition = {
     'Identifies meaningful refactoring, simplification, modernization, naming, and design improvements',
   prompt: REFACTORING_SUGGESTER_PROMPT,
   tools: [
-  'mcp__github__get_file_contents',
-  'mcp__github__get_pull_request_files',
-  'mcp__github__search_code'
-],
-  model: 'sonnet'
+    'Skill',
+    'mcp__github__get_file_contents',
+    'mcp__github__get_pull_request_files',
+    'mcp__github__search_code'
+  ],
+  model: 'inherit'
 };
